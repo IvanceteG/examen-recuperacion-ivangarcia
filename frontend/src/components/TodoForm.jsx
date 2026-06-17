@@ -1,21 +1,21 @@
 import { useState } from 'react'
 
-const initialForm = { title: '', priority: 'medium' }
+const initialForm = { title: '', priority: 'medium' } //Esto es lo que saldrá por defecto en el apartado para crear una nueva tarea
 
 function TodoForm({ onCreate }) {
-  const [form, setForm] = useState(initialForm)
-  const [error, setError] = useState('')
+  const [form, setForm] = useState(initialForm) //evento para el formulario
+  const [error, setError] = useState('') //evento para el error
 
   function handleChange(event) {
-    const { name, value } = event.target
-    setForm((prev) => ({ ...prev, [name]: value }))
-    setError('')
+    const { name, value } = event.target //Destructuramos las variables name y value, y con el event.target saltará el evento
+    setForm((prev) => ({ ...prev, [name]: value })) //Esto servirá para que cuando nosotros escribamos algo en el formulario, se guarde en el estado, la variable prev es el estado anterior del formulario y los ...prev es para que no se borre lo actual y se guarde lo nuevo que hayamos puesto
+    setError('') //En caso de que no haya error, no saltará nada
   }
 
   function handleSubmit(event) {
-    event.preventDefault()
-    if (!form.title.trim()) {
-      setError('El título es obligatorio.')
+    event.preventDefault() //Esto recargará la pagina al enviar el formulario
+    if (!form.title.trim()) { //Si no hay nada escrito, saltará error
+      setError('El título es obligatorio.') //Aquí saldrá el error si no hemos puesto titulo
       return
     }
     onCreate({
@@ -23,8 +23,8 @@ function TodoForm({ onCreate }) {
       priority: form.priority,
       completed: false,
       createdAt: new Date().toISOString(),
-    })
-    setForm(initialForm)
+    }) //Cuando creemos la tarea, se guardara el titulo quitando posibles espacios, la prioridad que hayammos puesto en el formulario, por defecto no estará completada y la fecha de creación
+    setForm(initialForm) //Y esto hace que al enviar el formulario, volverá al estado original (es decir, vacio) 
   }
 
   return (
@@ -39,7 +39,7 @@ function TodoForm({ onCreate }) {
           type="text"
           placeholder="Ej: Preparar examen de React"
           className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-slate-200"
-        />
+        /> 
         {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
       </div>
       <div className="md:col-span-3">
