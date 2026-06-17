@@ -188,7 +188,7 @@ function App() {
 				>
 					<p>API: <span className="font-mono">http://localhost:3001/todos</span></p>
 					<p className="text-xs">
-						Prototip UI IA9D — convertir a components React (sense lògica)
+						UI IA9 - Examen recuperació
 					</p>
 				</div>
 			</footer>
