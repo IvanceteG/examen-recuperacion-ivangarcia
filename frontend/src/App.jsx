@@ -202,4 +202,9 @@ function App() {
   )
 }
 
+function comparePriority(a, b) {
+  const order = { high: 3, medium: 2, low: 1 }
+  return (order[a] || 0) - (order[b] || 0)
+}
+
 export default App
