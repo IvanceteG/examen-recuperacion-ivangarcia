@@ -1,0 +1,19 @@
+{
+  "todos": [
+    {
+      "id": "1",
+      "title": "Text de la tasca",
+      "completed": false,
+      "priority": "medium",
+      "createdAt": "2026-02-02T09:00:00.000Z"
+    },
+    {
+      "title": "Text de la tasca 2",
+      "priority": "medium",
+      "completed": false,
+      "createdAt": "2026-06-17T16:08:44.573Z",
+      "id": "kgnpnFGsc1Q"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
